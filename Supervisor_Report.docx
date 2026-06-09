@@ -1,0 +1,84 @@
+## 1. Introduction
+
+Our project, titled **Struct2Test**, focuses on addressing the challenges of manual UI testing in Android application development. Manual testing is a time-consuming, error-prone, and often tedious process that struggles to keep pace with rapid development cycles. This inefficiency can lead to delays in deployment and a higher likelihood of bugs reaching the end-user. To mitigate these issues, we are developing an innovative framework that leverages Graph Neural Networks (GNNs) to automatically generate UI test scripts from Android application layouts. Our goal is to create a more efficient, reliable, and scalable approach to UI testing, thereby accelerating the development process and improving software quality.
+
+## 2. Problem Statement
+
+The core problem we address is the inefficiency and unreliability of manual UI testing for Android applications. As applications grow in complexity, the number of possible user interactions and UI states explodes, making comprehensive manual testing nearly impossible. This process is not only labor-intensive but also susceptible to human error, leading to inconsistent test coverage and a high risk of undetected bugs. Existing automated testing solutions often lack the intelligence to understand the underlying structure and context of a UI, resulting in brittle tests that break with minor UI changes. There is a clear need for a more intelligent and robust solution that can understand the hierarchical structure of a UI and generate meaningful test cases automatically.
+
+## 3. Purpose of the Study
+
+The purpose of this study is to explore the feasibility and effectiveness of using Graph Neural Networks (GNNs) for automated UI test script generation. We aim to demonstrate that a GNN-based approach can accurately classify UI screens and identify actionable elements, thereby enabling the automated generation of robust and meaningful test scripts. By representing the UI layout as a graph, we can capture the rich structural and hierarchical relationships between UI components, which is critical for understanding the screen's purpose and functionality. This research seeks to provide a practical and scalable solution that can significantly reduce the manual effort required for UI testing, improve test coverage, and ultimately enhance the quality of Android applications.
+
+## 4. Proposed Solution
+
+Our proposed solution, Struct2Test, is a framework that takes an Android UI layout (in the form of a JSON file) as input and outputs a functional UI test script (in Espresso format). The framework operates in several stages:
+
+1.  **Data Acquisition:** We parse the raw JSON from the Rico dataset to extract the hierarchical view structures of Android UI screens.
+2.  **Graph Modeling:** We convert each UI screen's hierarchical structure into a graph, where nodes represent UI components (e.g., buttons, text fields) and edges represent their spatial and hierarchical relationships. Each node is enriched with a feature vector that includes properties like clickability, size, and component type.
+3.  **GNN Processing:** We employ a Graph Neural Network (either a Graph Convolutional Network - GCN, or a Graph Attention Network - GAT) to learn from the graph representation of the UI. The GNN processes the graph to understand the relationships between components and learns to classify the overall screen type (e.g., login screen, home screen).
+4.  **Contextual Classification:** Based on the GNN's output, we predict the screen's functional category.
+5.  **Element Mapping & Sequencing:** We identify "actionable nodes" (e.g., buttons, input fields) within the graph and arrange them in a logical sequence based on the predicted screen type.
+6.  **Test Script Generation:** Finally, we use predefined syntax templates to automatically generate an executable Espresso test file based on the identified actionable nodes and their sequence.
+
+## 5. Models Used in This Project
+
+The primary models used in this project are from the family of Graph Neural Networks (GNNs). Specifically, we have experimented with two main architectures:
+
+1.  **Graph Convolutional Network (GCN):** This is our baseline model. It's a 3-layer GCN that performs graph convolution with message passing to learn features from the graph structure. It has shown promising results, achieving up to 84% accuracy on a 10k subset of the Rico dataset.
+2.  **Graph Attention Network (GAT):** As part of our architectural improvements, we are also exploring the use of GATs. GATs allow the model to pay more attention to more important nodes in the graph, which can be beneficial for prioritizing critical UI components during test generation.
+
+The models are implemented using **PyTorch Geometric (PyG)** and **NetworkX** in a Python environment.
+
+## 6. Objectives of the Project
+
+The main objectives of our project are:
+
+1.  To develop a robust pipeline for converting Android UI layouts into graph representations.
+2.  To train and evaluate a Graph Neural Network (GNN) model that can accurately classify Android UI screens based on their structural hierarchy.
+3.  To develop a mechanism for identifying and sequencing actionable UI elements from the graph representation.
+4.  To automatically generate executable Espresso test scripts based on the classified screen type and identified actionable elements.
+5.  To compare the performance of different GNN architectures (GCN vs. GAT) for this task.
+
+## 7. Significance of the Work
+
+The significance of this work lies in its potential to revolutionize the way UI testing is performed for Android applications. By automating the generation of test scripts, our framework can:
+
+*   **Dramatically reduce the time and cost** associated with manual UI testing.
+*   **Improve the reliability and robustness** of UI tests, as they are generated based on a deep understanding of the UI structure.
+*   **Increase test coverage** by systematically generating tests for different UI screens and interactions.
+*   **Enable developers to catch bugs earlier** in the development cycle, leading to higher quality software.
+*   **Provide a scalable solution** that can handle the increasing complexity of modern mobile applications.
+
+## 8. Methodology
+
+Our methodology follows the steps outlined in the proposed solution:
+
+1.  **Dataset:** We use the Rico dataset, which contains over 66,000 Android UI screens. We are currently working with a 10k subset for initial training and validation, with plans to scale to the full dataset.
+2.  **Feature Engineering:** We extract a set of 8 key features for each UI component, including its clickability, normalized spatial bounds, and component type (e.g., button, input field).
+3.  **Graph Construction:** We build a directed graph for each UI screen, capturing both the hierarchical and spatial relationships between components.
+4.  **Model Training:** We train our GNN models (GCN and GAT) on the graph-represented dataset. We use an 80/20 train-test split and employ techniques like class weighting and a lower learning rate to handle class imbalance and prevent overfitting.
+5.  **Evaluation:** We evaluate the models based on their accuracy in classifying UI screens. Our GCN model has achieved an accuracy of approximately 84% on the 10k subset.
+6.  **Test Generation:** Once a screen is classified, we use a rule-based system to identify actionable elements and generate Espresso code from templates.
+
+## 9. Expected Results
+
+We expect our Struct2Test framework to demonstrate that:
+
+*   GNNs are highly effective at classifying Android UI screens based on their structural properties.
+*   The automated generation of test scripts from UI layouts is a viable and efficient alternative to manual testing.
+*   The generated test scripts are robust and can effectively identify critical user interaction flows.
+*   The GAT model may offer performance improvements over the GCN model by better prioritizing important UI elements.
+
+## 10. Limitations
+
+Our current work has a few limitations that we plan to address in future iterations:
+
+*   **Heuristic Labeling:** The screen labels are currently generated using a heuristic-based approach. Transitioning to expert-labeled ground truth would provide higher precision.
+*   **Model Scaling:** The models have been trained on a 10k subset of the Rico dataset. Training on the full 66k dataset is necessary to improve robustness and reduce overfitting.
+*   **Real-World Validation:** The generated Espresso scripts need to be executed on actual Android devices to verify their correctness and effectiveness in a real-world environment.
+*   **Dynamic UI Behaviors:** The current approach is based on static UI layouts and may not capture dynamic UI behaviors or complex multi-step workflows.
+
+## 11. Conclusion
+
+In conclusion, Struct2Test presents a promising new direction for automated Android UI testing. By leveraging the power of Graph Neural Networks, we can move beyond simple, brittle test scripts and towards a more intelligent, context-aware testing paradigm. Our initial results are encouraging, and with further development and refinement, we believe this framework has the in-progress to significantly improve the efficiency and quality of mobile application development. The planned future work will focus on addressing the current limitations and moving towards a more robust and comprehensive solution.

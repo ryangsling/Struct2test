@@ -1,0 +1,35 @@
+## Simplified Summary of Your Thesis Work
+
+Your thesis project, **Struct2Test**, is all about making the process of testing Android apps easier and more automated. Right now, a lot of UI testing is done by hand, which is slow, boring, and can miss a lot of bugs. You're building a system that uses a special kind of AI, called a **Graph Neural Network (GNN)**, to automatically create test scripts just by looking at the layout of an app's screen.
+
+Here's the simple breakdown of what you've done:
+
+1.  **You're turning app screens into graphs:** Think of it like creating a family tree for each screen, where you show how all the buttons, text boxes, and images are related to each other. This is a smart way to represent the screen's structure.
+2.  **You're training an AI to understand these graphs:** You're feeding these "screen graphs" to a GNN. The GNN learns to recognize different types of screens (like a login screen, a settings screen, or a home screen) based on their structure.
+3.  **You've experimented with two types of GNNs:** You've built and tested a **Graph Convolutional Network (GCN)** and a **Graph Attention Network (GAT)**. Your GCN is already getting good results (around 84% accuracy) on a smaller dataset, which is a great start.
+4.  **You're automatically generating test code:** Once the AI identifies what kind of screen it is, your system is designed to automatically write the code (in Espresso, a popular testing language) to test the important elements on that screen.
+
+In short, you've already built the core of a very cool system that could save developers a ton of time and help them build better apps.
+
+## What You Still Need to Do (and How to Do It)
+
+You're in a good position, but there are a few key things to focus on to get this project over the finish line. Here's a 2-week plan to help you and your team focus and make rapid progress:
+
+### **Week 1: Solidify Your Foundation and Get Real-World Results**
+
+| Day       | Task                                                                                                          | Why it's important                                                                                                  |
+| :-------- | :------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------ |
+| **Day 1-2** | **Full Dataset Training:** Start training your GCN model on the **full 66,000-screen Rico dataset**.            | This is crucial for improving your model's accuracy and making it more robust. It's a key piece of "future work."      |
+| **Day 3-4** | **Real-World Test Execution:** Take a few of the Espresso test scripts your system has generated and **run them on a real Android device or emulator**. | This is the most important step right now. You need to prove that your generated tests actually work in the real world. |
+| **Day 5**   | **Analyze Results and Refine:** Document the results of your real-world tests. Did they pass? Did they fail? Why? Use this information to refine your test generation templates. | This shows you're not just building a theoretical model, but a practical tool. It will also give you great material for your thesis defense. |
+
+### **Week 2: Expand, Document, and Prepare for the Finish Line**
+
+| Day       | Task                                                                                                                                      | Why it's important                                                                                                                             |
+| :-------- | :---------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Day 6-7** | **GAT Model on Full Dataset:** Now that you've got a workflow, train your **GAT model on the full dataset** and compare its performance to the GCN. | This addresses another piece of your planned future work and shows you're exploring more advanced architectures.                               |
+| **Day 8-9** | **Write, Write, Write:** Start writing the "Results" and "Discussion" sections of your thesis paper. Document everything you've done in the past week. | Don't leave all the writing until the end. Writing now, while the work is fresh in your mind, will save you a lot of stress later.          |
+| **Day 10-12**| **Create a Live Demo:** Prepare a short, recorded video or a live demonstration that shows your system in action. Input a UI, and show the generated test script running successfully. | A live demo is incredibly powerful. It will make a huge impression on your supervisor and will be the centerpiece of your thesis defense. |
+| **Day 13-14**| **Finalize Presentation and Review:** Update your pre-defense presentation with all your new results and your live demo. Practice your presentation with your team. | You'll be well-prepared for your final defense and can confidently show the amazing progress you've made.                                      |
+
+By following this plan, you can make a huge amount of progress in a short time. The key is to **focus on getting real-world results** and then **documenting those results** as you go. You've got this!

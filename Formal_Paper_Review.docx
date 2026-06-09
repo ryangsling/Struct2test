@@ -1,0 +1,67 @@
+**To:** [Supervisor's Name]
+**From:** Jamiur Rahman, MD. Ahmed Alif, Mahbubur Rahman Talha
+**Date:** May 9, 2026
+**Subject:** Review of Supplementary Research Papers and Their Relevance to Project "Struct2Test"
+
+Dear Professor,
+
+Following our discussion, we have conducted a comprehensive review of the supplementary research papers you provided. Our goal was to understand the current state-of-the-art in related fields and to identify any concepts that could be relevant to our thesis, "Struct2Test."
+
+This report summarizes our findings on each paper and concludes with our thoughts on how these ideas connect to and could potentially enhance our own work.
+
+### **Review of Individual Research Papers**
+
+#### **1. Papers on Clarification-Seeking Behaviors in LLMs**
+*(Includes: "Large Language Models and Clarifying Questions," "HumanEvalComm," and "Can Code Language Models Learn Clarification-Seeking Behaviors?")*
+
+*   **What They Did:** These papers address a common flaw in AI models: when given an ambiguous task, they tend to guess rather than ask for help. The core idea is to train AI to act like a senior engineer by identifying unclear requirements and asking clarifying questions before generating code. They also introduce benchmarks (like HumanEvalComm) to measure how good an AI is at this "communication skill."
+*   **Strong Points:** This approach significantly increases the accuracy of the final output, helps identify forgotten edge cases, and builds user trust. The methods can often be implemented with clever prompting, without needing to retrain models from scratch.
+*   **Weaknesses:** The main downside is that it requires more effort from the user, who has to answer the questions. There's also a risk of the AI asking too many questions, and its ability to spot ambiguity is still a developing science.
+*   **Relevance to Our Thesis:** This is highly relevant to a key challenge in our project. Our GNN classifies a UI screen (e.g., as "Login" or "Settings"), but what happens if it's not very confident? Currently, we just pick the most likely class. These papers suggest a more intelligent alternative.
+*   **Can We Adopt This?** Yes, absolutely, as a future enhancement. We could add a "confidence threshold" to our GNN's classification. If the confidence is low, we could use an LLM to generate a question for the developer, such as: *"This screen has elements of both a login and a registration page. Which user flow should the test script focus on?"* This would make our tool more interactive and robust.
+
+#### **2. Paper on Model Merging ("MergeRepair")**
+
+*   **What They Did:** This paper explores a cost-effective technique called "model merging." Instead of training a massive AI model on everything, they train small, specialized "adapters" for specific skills (e.g., one for fixing bugs, one for writing tests). They then "merge" these adapters to create a single, more capable model without expensive retraining.
+*   **Strong Points:** This is very flexible and much cheaper than full model training. It also has privacy benefits, as only the small adapter weights need to be shared, not the underlying private data.
+*   **Weaknesses:** The order in which skills are merged can significantly impact performance, and it's not always clear which combination of skills will be most effective without trial and error.
+*   **Relevance to Our Thesis:** The relevance is conceptual. It offers a different architectural philosophy. Instead of one large GNN trained to understand all UI screens, we could have trained smaller, specialized GNNs for different UI patterns (e.g., one for e-commerce, one for social media).
+*   **Can We Adopt This?** Not directly in our current work, as it would require a significant architectural redesign. However, this is an excellent concept to include in the "Future Work" section of our thesis. It points to a path for scaling Struct2Test into a more modular and adaptable framework.
+
+#### **3. Paper on Data Noise Reduction ("MANTRA")**
+
+*   **What They Did:** This paper tackles the problem of "noisy" or incorrect training data. The MANTRA framework dynamically identifies bad data points during the training process by tracking which examples the model consistently struggles with. It then reduces the influence of this "noise," allowing the model to learn from a cleaner dataset.
+*   **Strong Points:** It improves model accuracy and reliability without requiring extensive manual data cleaning beforehand. It's a versatile technique that works across different model sizes and task types.
+*   **Weaknesses:** The system has to be carefully calibrated so it doesn't accidentally remove difficult but valid data points. The model is still exposed to the noisy data for the first few training rounds.
+*   **Relevance to Our Thesis:** This is **extremely relevant** to our project. The Rico dataset is known to have inconsistencies, and our own labeling is heuristic-based. It's very likely that our training data contains "noise" that could be limiting our GNN's performance.
+*   **Can We Adopt This?** Yes. This is the most actionable idea for us. We can implement a similar technique by monitoring the loss on each UI graph during training. Graphs that consistently yield high loss could be down-weighted or flagged for manual review. This would directly address a key limitation of our current methodology and would likely improve our model's final accuracy.
+
+#### **4. Paper on Automated A/B Testing ("Growth Hacker")**
+
+*   **What They Did:** This paper automates the process of offline A/B testing (Off-Policy Evaluation). It uses a pair of AI agents—an "Analyzer" and a "Coder"—to iteratively refine and improve the code used for these offline tests.
+*   **Strong Points:** The system is reliable and can significantly improve the accuracy of offline experiments, saving a lot of manual effort.
+*   **Weaknesses:** It can produce inconsistent results in complex scenarios and sometimes struggles with the specific rules of certain software libraries.
+*   **Relevance to Our Thesis:** The relevance here is more thematic than technical. It deals with automated testing and refinement, but in the context of statistical evaluation rather than UI test generation.
+*   **Can We Adopt This?** Not directly. The problem domain is too different from ours. While interesting, the techniques are not applicable to generating Espresso scripts from UI layouts.
+
+### **Comparison of Our Work with These Papers**
+
+Our project, Struct2Test, carves out a distinct and valuable niche.
+
+*   **Specialist vs. Generalist:** Our GNN-based approach is that of a **specialist**. It is expertly designed for one task: understanding the explicit structure of a UI and generating tests from it. This makes it highly reliable and predictable for this specific job. The work in these papers focuses on making LLMs better **generalists**—improving their broad software engineering skills but with less guaranteed precision on any single task.
+*   **Data-Driven vs. Language-Driven:** Our model learns from the concrete, mathematical structure of a graph. The LLMs learn from the statistical patterns in vast amounts of natural language and code. This makes our approach less prone to the "hallucinations" or creative errors that LLMs can sometimes produce.
+
+### **Our Key Takeaways**
+
+After reviewing this body of work, we have a much clearer perspective on our own project's strengths and future potential.
+
+1.  **Our Core Approach is Solid:** We are confident that using GNNs for a structure-heavy task like UI analysis is the right technical decision. It provides a level of precision that a general-purpose LLM would struggle to match reliably.
+2.  **We Can Improve Our Data Handling:** The MANTRA paper has shown us a clear path to improving our model's robustness. By addressing potential noise in our training data, we can likely achieve higher accuracy and build a more reliable classifier. This is our most immediate and valuable takeaway.
+3.  **The Future is Hybrid:** The papers on "clarification-seeking" have inspired us to think about a hybrid future for Struct2Test. By combining the structural analysis of our GNN with the conversational abilities of an LLM, we can create a system that is both precise and user-friendly, especially when dealing with ambiguous UI screens.
+
+In conclusion, this review has been incredibly valuable. It has validated our core approach while also providing us with concrete, actionable ideas for both immediate improvement and a long-term vision for our project.
+
+Thank you for the guidance.
+
+Sincerely,
+Jamiur Rahman, MD. Ahmed Alif, and Mahbubur Rahman Talha

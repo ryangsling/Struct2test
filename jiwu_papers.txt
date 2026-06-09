@@ -1,0 +1,149 @@
+﻿Large Language Models and Clarifying Questions
+
+
+This paper argues that for AI to go from being a "capable coder" to a "top-tier software engineer," it needs to learn how to ask questions. Just as professional human developers clarify requirements before writing code, the author proposes a system where AI models do the same to improve the quality and accuracy of their work.
+
+
+What the Paper Does
+The author introduces a "Communication-Centered Process" that uses two separate AI roles to handle a coding task:
+1. The Coder: An AI that generates the initial code based on a user's request.
+2. The Communicator: An AI that reviews the user's request and the generated code to find "low confidence" areas—parts that are unclear, risky, or incomplete.
+3. The Feedback Loop: The Communicator asks the user clarifying questions (e.g., "How should we handle negative numbers?"). Once the user answers, the Coder uses that new information to rewrite and improve the code.
+
+
+Advantages
+* Higher Accuracy: By clearing up ambiguity early, the AI is less likely to produce code that doesn't fit the user's actual needs.
+* Identifies Edge Cases: The system can catch things a user might forget to mention, such as error handling or specific input constraints.
+* Increased Trust: Users may feel more confident in the final product because they have actively participated in refining the logic.
+* Zero-Shot Simplicity: The paper shows this can be done using existing models (like ChatGPT 3.5) simply by giving them the right instructions (prompts) without needing special training.
+
+
+Disadvantages and Challenges
+* More User Effort: This process requires the user to spend extra time answering questions rather than just getting an instant, one-off answer.
+* Dependency on Prompting: The quality of the questions depends entirely on how well the "Communicator" is prompted to think like an engineer.
+* Risk of Over-Communication: There is a delicate balance between asking helpful questions and "over-communicating," which could become annoying or redundant for the user.
+* Lack of Benchmarks: Currently, there aren't many standardized ways to measure how "good" an AI is at communicating; most tests only measure if the final code runs.
+
+
+HumanEvalComm: Benchmarking the Communication Competence of Code Generation for LLMs and LLM Agent
+
+explores a critical gap in AI: while Large Language Models (LLMs) are great at writing code, they aren't yet great "software engineers" because they don't know how to ask clarifying questions when a task is unclear.
+What the Paper Does
+The researchers focus on "communication skills"—the ability of an AI to stop and ask for more information instead of guessing and writing bad code.
+* Creates a New Test (HumanEvalComm): They took 164 standard coding problems and manually broke them in three specific ways to see if the AI would notice:
+   * Ambiguity: Making the instructions confusing so they could mean two different things.
+   * Inconsistency: Making the examples conflict with the written instructions.
+   * Incompleteness: Leaving out key details needed to finish the job.
+* Introduces "Okanagan": A new AI "agent" designed to act like a professional developer by checking for these issues and asking the user questions before it ever starts coding.
+* New Metrics: They created ways to measure "Communication Rate" (how often the AI asks a question instead of just coding) and "Good Question Rate" (how helpful those questions actually are).
+
+
+Advantages
+* Fixes "Guesswork": By training AI to ask questions, it avoids the common problem where an LLM confidently writes the wrong code because it didn't understand a vague prompt.
+* Higher Accuracy: Their AI agent, Okanagan, improved the "pass rate" (getting the code right) by about 7-8% simply by clearing up confusion first.
+* Better Communication: Okanagan significantly increased the number of helpful questions asked compared to standard models like ChatGPT or CodeLlama.
+* Public Dataset: The benchmark and code are free for others to use, helping the whole AI community build "smarter" coding assistants.
+
+
+
+
+
+
+Disadvantages
+* "Over-asking": Sometimes the AI asks questions when they aren't actually needed. This actually made its performance worse on very simple, clear tasks because it was being too cautious.
+* Model Limitations: Most current AI models are "generative" by nature—they are literally built to "complete" text. This makes it hard for them to "stop" and ask a question; they often just try to finish the code anyway, even if the instructions are missing.
+* Difficulty with Inconsistency: The AI struggled most with "inconsistent" instructions (where the text says one thing but the example shows another). It often failed to notice the conflict.
+* Evaluation Quality: They used another AI to "grade" the questions, but they found that the "AI grader" was sometimes too lenient and marked bad questions as "good".
+
+
+
+
+
+
+MergeRepair: An Exploratory Study on Merging Task-Specific Adapters in Code LLMs for Automated Program Repair 
+
+
+This paper introduces MergeRepair, a study on how to combine specialized "mini-models" (called adapters) to help AI better fix bugs in computer code.
+What is the paper about?
+Standard Large Language Models (LLMs) are powerful but expensive to train for specific tasks like fixing code (Automated Program Repair or APR). Instead of retraining the whole model, researchers use adapters—small add-on modules that teach the model a specific skill.
+This paper explores "model merging"—the process of taking several adapters trained for different tasks (like writing documentation, testing code, or improving code) and blending them into one single, smarter adapter without any extra training.
+What the Paper Does
+1. Combines Skills: It blends an APR (bug-fixing) adapter with other code-related adapters to see if the combined "knowledge" makes the AI better at fixing bugs.
+2. Tests Generalization: It checks if a model can fix bugs even if it was never specifically trained on bug-fixing, just by merging other related code skills.
+3. Continual Merging: It proposes a new way to add skills one after another, simulating how a project grows over time, where the order of adding skills changes the final result.
+Advantages (The "Good" Parts)
+* Cost-Effective: It improves model performance without needing the massive computer power or time required for full training.
+* Better Performance: Merging an APR adapter with "Improvement" and "Misc" tasks improved bug-fixing success by up to 4.01%.
+* Privacy-Friendly: Because you only share the "learned weights" (the adapter) and not the actual data, it’s safer for companies with secret code.
+* Flexible: You can easily swap skills in and out by adding or removing different adapters.
+Disadvantages & Limits (The "Bad" Parts)
+* Order Matters: In "continual merging," if you add the most important skill too early, it gets "diluted" by the skills added later, which can lower performance.
+* Selective Benefits: Not every task helps. For example, adding a "Testing" adapter actually made the bug-fixing performance worse in some tests.
+* Limited Scope: The study mostly focused on Python and a specific type of model (StarCoder2 and Granite), so it might work differently for other programming languages.
+* Complexity of Choice: It is currently hard to know exactly which tasks or which merging order will work best without a lot of trial and error.
+
+
+Can Code Language Models Learn Clarification-Seeking Behaviors?
+This paper introduces a new way to train AI models to ask questions when a coding task is unclear, rather than just guessing and writing potentially wrong code.
+What the paper does
+Current AI models often try to write code even when the instructions are missing details or are confusing (ambiguous). This paper presents ClarifyCoder, a framework that teaches these models to act more like human developers by recognizing when a requirement is unclear and asking for more information before starting to code.
+To do this, the researchers:
+1. Created Synthetic Data: They took clear coding problems and intentionally made them messy by making them incomplete (missing info), inconsistent (conflicting info), or ambiguous (too vague).
+2. Fine-Tuned the Model: They trained a model (specifically DeepSeek Coder) using both normal coding tasks and these new "messy" tasks paired with the right clarifying questions.
+Advantages
+* Better Communication: The model became much better at talking to the user. Its "communication rate" jumped from 24% to 63%, meaning it is now much more likely to catch a problem and ask about it.
+* High-Quality Questions: Over 50% of the questions it asked were rated as "good" and helpful for solving the problem.
+* Maintains Coding Skill: Even though it learned to ask questions, it didn't "forget" how to code. It still performs just as well on clear, straightforward tasks as it did before the special training.
+* Efficiency: Unlike other methods that require running multiple AI models at once (which is slow and expensive), ClarifyCoder works as a single model.
+Disadvantages
+* Difficulty with Inconsistency: The model found it hardest to detect inconsistent instructions (where two parts of the request contradict each other) compared to simply missing information.
+* Reliance on Good Answers: The study assumes that when the AI asks a question, the human will give a perfectly correct answer. It doesn't yet account for what happens if the user gives a confusing or wrong answer back.
+* Performance Trade-off: While code quality is maintained, there is still a slight "balancing act" required to ensure the model doesn't start asking too many unnecessary questions on simple tasks.
+
+
+
+
+Growth Hacker
+This paper  introduces a new way to automatically improve how AI systems are tested and refined without needing to test them on real people.
+What is this paper about?
+In the tech world, companies use A/B testing to see if a new feature works better than an old one (e.g., showing Group A a blue button and Group B a red button). However, testing on real users is slow, expensive, and can sometimes be risky.
+To solve this, researchers use Off-Policy Evaluation (OPE), which is like "offline A/B testing". It uses old data to predict how a new feature would perform. The problem is that setting up OPE usually requires a human expert to manually tweak the code to get accurate results.
+This paper proposes Growth Hacker, an automated system that uses Large Language Models (LLMs)—the technology behind tools like ChatGPT—to act as "agents" that automatically rewrite and improve the code used for these offline tests.
+
+
+How it works: The "Two-Agent" Framework
+The researchers found that existing AI frameworks often made mistakes, like writing code that wouldn't run. They created a simplified Two-Agent system to fix this:
+1. The Analyzer: This agent looks at the current code and results to figure out what needs to be changed.
+2. The Coder: This agent takes those instructions and actually writes the new, improved code.
+
+
+Advantages
+* Highly Reliable: Their custom "Two-Agent" system had a 100% success rate in creating code that actually worked, compared to other popular frameworks that failed more often.
+* Better Performance: The system was able to improve the accuracy of tests by over 100% on average in successful cases.
+* Saves Time and Money: It automates a task that usually takes human developers a lot of time, allowing companies to test new ideas much faster.
+* Iterative Learning: The system tries multiple versions (usually 7 different attempts) and automatically picks the one that performed the best.
+
+
+Disadvantages
+* Complex Scenarios can be Volatile: In some complex tests (like "multi-class classification"), the results were very inconsistent, sometimes making the test much worse before finding an improvement.
+* Infrastructure Issues: Occasionally, the system failed because of internet or API connection timeouts during heavy tasks.
+* Risk of "Numerical Explosions": If the AI makes changes that are too extreme (like setting a "learning rate" too high), the math can "break," leading to useless results.
+* Library Specificity: The AI sometimes struggled with specific technical rules of certain software libraries (like Scope-RL), leading to errors if the instructions weren't perfectly clear.
+
+
+MANTRA
+
+
+MANTRA (Multi-stage Adaptive Noise TReAtment) is a new framework designed to help AI models learn more effectively when the training data is "noisy" or contains errors. In the world of software engineering, datasets often come from huge repositories like GitHub, which can contain many mistakes—such as code that doesn't match its description or bugs that are incorrectly labeled. MANTRA identifies these bad data points during the learning process and removes them so they don't confuse the AI.
+What It Does
+The framework works in two main steps to keep the AI on the right track:
+1. Noise Diagnosis: During training, MANTRA monitors how the model handles each piece of data. It looks for "loss trajectories," which is essentially tracking how much the AI struggles with specific examples.
+2. Adaptive Mitigation: It uses a statistical tool called a "Gaussian Mixture Model" (GMM) to group the data. If a piece of data consistently causes high "loss" (meaning the AI keeps getting it wrong), MANTRA identifies it as "noise" and drops it from the training process. This happens dynamically, meaning it adjusts as the AI learns.
+Advantages
+* Improves Accuracy: In tests on tasks like summarizing code and classifying code changes, models using MANTRA performed better and were more reliable even when up to 15% of the data was wrong.
+* Saves Time: Because it cleans the data while the model is training, researchers don't have to spend as much time manually checking and cleaning huge datasets beforehand.
+* Versatile: It works for many different types of AI, from smaller specialized models to very large ones like CodeLlama or StarCoder.
+* Universal: It can handle different kinds of tasks, whether the AI is trying to categorize something (classification) or write new text (generative).
+Disadvantages
+* Varied Results: Some large AI models are naturally more "tough" against bad data than others. For example, the paper found that while MANTRA helped all models, some (like StarCoder2) were already quite good at ignoring noise, making the boost from MANTRA less dramatic compared to more sensitive models.
+* Initial Setup: The system waits a few "epochs" (rounds of training) before it starts throwing out data to make sure it doesn't accidentally delete good information that the AI just hasn't learned yet. This means the AI is still exposed to bad data at the very beginning of its training.
